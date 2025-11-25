@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-pop Merchandise Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .product-icon {
+            width: 100%;
+            height: 200px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .product-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-icon-placeholder {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .product-info {
+            color: #666;
+            font-size: 0.9em;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .stock-high {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stock-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .stock-low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .color-variants {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .color-label {
+            font-size: 0.85em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 K-pop Merchandise Store</h1>
+            <p class="subtitle">Koleksi Lengkap Merchandise K-pop Official</p>
+        </header>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Cari produk...">
+            </div>
+            <button class="filter-btn active" onclick="filterProducts('all')">Semua Produk</button>
+            <button class="filter-btn" onclick="filterProducts('fashion')">Fashion</button>
+            <button class="filter-btn" onclick="filterProducts('accessories')">Aksesoris</button>
+            <button class="filter-btn" onclick="filterProducts('collectibles')">Koleksi</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <script>
+        const products = [
+            {id: 1, name: "Album Fisik", price: 300000, cost: 200000, stock: 50, weight: 300, colors: "Cover standar", image: "https://i.pinimg.com/1200x/0e/1a/28/0e1a28258f14860ca70eb30013efd278.jpg", category: "collectibles"},
+            {id: 2, name: "Photocard", price: 10000, cost: 5000, stock: 200, weight: 10, colors: "Sesuai member", image: "https://i.pinimg.com/1200x/1e/65/a2/1e65a2b3c0dc505bddbcefd4c126d1f3.jpg", category: "collectibles"},
+            {id: 3, name: "Lightstick", price: 500000, cost: 350000, stock: 30, weight: 250, colors: "Sesuai tema grup", image: "https://i.pinimg.com/1200x/91/fd/56/91fd566782149e037e24aa4aa0056aa6.jpg", category: "collectibles"},
+            {id: 4, name: "Hoodie", price: 250000, cost: 150000, stock: 40, weight: 500, colors: "Hitam (20), Hijau (10), Biru (10)", image: "https://i.pinimg.com/1200x/01/16/8f/01168fa39e1af07ff09a20ffc752d8f0.jpg", category: "fashion"},
+            {id: 5, name: "T-shirt", price: 130000, cost: 70000, stock: 60, weight: 200, colors: "Hitam (20), Hijau (20), Biru (20)", image: "https://i.pinimg.com/1200x/22/01/4e/22014e0ea18ce31183797b83ea1f67ca.jpg", category: "fashion"},
+            {id: 6, name: "Keychain", price: 30000, cost: 15000, stock: 100, weight: 30, colors: "Transparan (50), Warna-Warni (50)", image: "https://i.pinimg.com/736x/34/d8/70/34d8700ae9375d93c104500df79ac493.jpg", category: "accessories"},
+            {id: 7, name: "Mug", price: 90000, cost: 45000, stock: 30, weight: 350, colors: "Putih (10), Biru (10), Custom (10)", image: "https://i.pinimg.com/1200x/21/0d/d1/210dd1af867638360f8d1b9c9ce844a8.jpg", category: "accessories"},
+            {id: 8, name: "Tote Bag", price: 80000, cost: 40000, stock: 50, weight: 250, colors: "Putih (25), Hitam (25)", image: "https://i.pinimg.com/736x/70/03/8b/70038b3285e614beaf952f22f8985237.jpg", category: "fashion"},
+            {id: 9, name: "Phone Case", price: 85000, cost: 40000, stock: 70, weight: 100, colors: "Transparan (20), Hitam (30), Putih (20)", image: "https://i.pinimg.com/1200x/22/95/98/2295983caccbfdac92d9c8e8183e6108.jpg", category: "accessories"},
+            {id: 10, name: "Pin/Button Badge", price: 20000, cost: 10000, stock: 150, weight: 15, colors: "Sesuai tema grup", image: "https://i.pinimg.com/1200x/bf/4f/e9/bf4fe93e896b66be1c2c24c6ed834112.jpg", category: "accessories"},
+            {id: 11, name: "Poster", price: 60000, cost: 30000, stock: 100, weight: 100, colors: "Sesuai member", image: "https://i.pinimg.com/736x/89/3e/a3/893ea3a3bce9dc082d83e869b7949cc2.jpg", category: "collectibles"},
+            {id: 12, name: "Photobook", price: 220000, cost: 120000, stock: 40, weight: 500, colors: "Cover berbeda warna", image: "https://i.pinimg.com/736x/fb/0a/bf/fb0abfefe57d4db67c23980b81255a5e.jpg", category: "collectibles"},
+            {id: 13, name: "Bracelet", price: 40000, cost: 20000, stock: 70, weight: 20, colors: "Hitam (20), Hijau (20), Biru (30)", image: "https://i.pinimg.com/1200x/0b/18/1c/0b181cc1385d5e8949e0bb2bf1a76c95.jpg", category: "accessories"},
+            {id: 14, name: "Necklace", price: 70000, cost: 30000, stock: 50, weight: 30, colors: "Silver (25), Gold (25)", image: "https://i.pinimg.com/1200x/f3/9e/45/f39e45397114bca39aac0607424c4792.jpg", category: "accessories"},
+            {id: 15, name: "Cap/Topi", price: 120000, cost: 60000, stock: 60, weight: 180, colors: "Hitam (20), Hijau (20), Biru (20)", image: "https://i.pinimg.com/1200x/f1/5f/06/f15f06053c4f7bcd3da5f33b49ecc2bb.jpg", category: "fashion"},
+            {id: 16, name: "Notebook/Diary", price: 100000, cost: 50000, stock: 80, weight: 300, colors: "Sesuai tema grup", image: "https://i.pinimg.com/1200x/ea/4f/97/ea4f97eaef38438fc72fcd292c63f98b.jpg", category: "collectibles"},
+            {id: 17, name: "Fan/Kipas Tangan", price: 50000, cost: 25000, stock: 90, weight: 80, colors: "Putih (30), Hitam (30), Logo grup (30)", image: "https://i.pinimg.com/1200x/51/cc/c0/51ccc0636cbf20e650c726f2d3d68dab.jpg", category: "accessories"},
+            {id: 18, name: "Plushie/Boneka", price: 180000, cost: 100000, stock: 30, weight: 400, colors: "Sesuai karakter", icon: "🧸", image: "", category: "collectibles"},
+            {id: 19, name: "Sticker Set", price: 30000, cost: 15000, stock: 150, weight: 40, colors: "Beragam warna", icon: "✨", image: "", category: "collectibles"},
+            {id: 20, name: "Tumbler", price: 150000, cost: 80000, stock: 40, weight: 500, colors: "Putih (20), Hitam (10), Transparan (10)", icon: "🥤", image: "", category: "accessories"},
+            {id: 21, name: "Lightstick Accessory", price: 45000, cost: 20000, stock: 60, weight: 50, colors: "Sesuai tema grup", icon: "🌟", image: "", category: "accessories"},
+            {id: 22, name: "Figure Karakter", price: 150000, cost: 35000, stock: 90, weight: 100, colors: "Sesuai Member", icon: "🎎", image: "", category: "collectibles"},
+            {id: 23, name: "Pouch", price: 140000, cost: 70000, stock: 50, weight: 150, colors: "Hitam (20), Putih (15), Navy (15)", icon: "👝", image: "", category: "accessories"},
+            {id: 24, name: "Earrings", price: 50000, cost: 25000, stock: 60, weight: 10, colors: "Silver (30), Gold (30)", icon: "💍", image: "", category: "accessories"},
+            {id: 25, name: "Slogan Bendera", price: 110000, cost: 60000, stock: 30, weight: 200, colors: "Sesuai warna grup", icon: "🚩", image: "", category: "collectibles"},
+            {id: 26, name: "Calendar", price: 100000, cost: 50000, stock: 40, weight: 250, colors: "Warna cover berbeda", icon: "📅", image: "", category: "collectibles"},
+            {id: 27, name: "Face Mask", price: 30000, cost: 15000, stock: 100, weight: 30, colors: "Hitam (25), Putih (25), Logo grup (50)", icon: "😷", image: "", category: "fashion"},
+            {id: 28, name: "Badge Display Case", price: 150000, cost: 80000, stock: 30, weight: 300, colors: "Hitam (15), Transparan (15)", icon: "📦", image: "", category: "accessories"},
+            {id: 29, name: "Kaus Kaki", price: 60000, cost: 30000, stock: 90, weight: 100, colors: "Hitam (30), Putih (30), Abu (30)", icon: "🧦", image: "", category: "fashion"},
+            {id: 30, name: "Lightstick Stand", price: 100000, cost: 50000, stock: 20, weight: 200, colors: "Putih (10), Hitam (10)", icon: "🎪", image: "", category: "accessories"}
+        ];
+
+        let currentFilter = 'all';
+
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        function getStockClass(stock) {
+            if (stock >= 70) return 'stock-high';
+            if (stock >= 40) return 'stock-medium';
+            return 'stock-low';
+        }
+
+        function displayProducts(productsToShow) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-icon">
+                        ${product.image ? 
+                            `<img src="${product.image}" alt="${product.name}">` : 
+                            `<div class="product-icon-placeholder">${product.icon}</div>`
+                        }
+                    </div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-price">${formatRupiah(product.price)}</div>
+                    <div class="product-info">
+                        <span>Berat: ${product.weight}g</span>
+                        <span class="stock-badge ${getStockClass(product.stock)}">Stock: ${product.stock}</span>
+                    </div>
+                    ${product.colors ? `
+                        <div class="color-variants">
+                            <div class="color-label">Varian:</div>
+                            <div style="font-size: 0.85em; color: #555;">${product.colors}</div>
+                        </div>
+                    ` : ''}
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function displayStats() {
+            const totalProducts = products.length;
+            const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+            const totalValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
+
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${totalProducts}</div>
+                    <div class="stat-label">Total Produk</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${totalStock}</div>
+                    <div class="stat-label">Total Stock</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${formatRupiah(totalValue)}</div>
+                    <div class="stat-label">Nilai Inventori</div>
+                </div>
+            `;
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const filtered = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+            
+            displayProducts(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+                const matchesCategory = currentFilter === 'all' || p.category === currentFilter;
+                return matchesSearch && matchesCategory;
+            });
+            displayProducts(filtered);
+        });
+
+        displayStats();
+        displayProducts(products);
+    </script>
+</body>
+</html>
